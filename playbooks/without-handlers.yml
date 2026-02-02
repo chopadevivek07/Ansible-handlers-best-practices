@@ -1,0 +1,20 @@
+---
+- name: Project 2 - Without Handlers
+  hosts: localhost
+  become: yes
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.yum:
+        name: httpd
+        state: present
+
+    - name: Copy Apache config file
+      ansible.builtin.copy:
+        content: "ServerName localhost\n"
+        dest: /etc/httpd/conf.d/servername.conf
+
+    - name: Restart Apache every time (bad practice)
+      ansible.builtin.service:
+        name: httpd
+        state: restarted
